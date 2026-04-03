@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | MedPrice AI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="login.css">
+</head>
+<body>
+
+    <div id="scrollWrapper">
+        <div id="introLayer">
+            <!-- Center anchor -->
+            <div id="introAnchor" style="position: absolute; display: flex; align-items: center; justify-content: center;">
+                <div id="bigCapsule">
+                    <div class="capsule-glare"></div>
+                </div>
+                <!-- Text starts hidden directly over the capsule -->
+                <div id="introText" style="position: absolute; white-space: nowrap;">MedPrice <span class="brand-ai">AI</span></div>
+            </div>
+        </div>
+
+        <div class="login-split fade-in" id="mainLoginContent">
+            <!-- Visual Presentation Side -->
+            <div class="login-left">
+                <div class="login-branding">
+                    <h1 id="finalLogo">
+                        <span class="logo-icon" id="finalIcon" style="display:inline-block; opacity:0; transform: rotate(-45deg); filter: drop-shadow(0 0 10px rgba(255, 61, 107, 0.6));">💊</span>
+                        <span id="finalText">MedPrice <span class="brand-ai">AI</span></span>
+                    </h1>
+                    <p id="leftCopy">Track live medicine prices instantly and uncover the smartest savings nearby. Join us and take control of your healthcare costs today.</p>
+                </div>
+            </div>
+
+            <!-- Interactive Form Side -->
+            <div class="login-right">
+                <div class="login-form-container" id="rightFormBlock">
+                    <h2 class="form-title" id="formTitle">Welcome back</h2>
+                    <p class="form-subtitle" id="formSubtitle">Sign in to uncover the best prices.</p>
+
+                    <div class="auth-tabs" id="authTabsBlock">
+                        <button id="tabSignIn" class="auth-tab active" onclick="switchAuthTab('signin')">Sign In</button>
+                        <button id="tabSignUp" class="auth-tab" onclick="switchAuthTab('signup')">Sign Up</button>
+                    </div>
+
+                    <form id="authForm" onsubmit="handleAuthSubmit(event)">
+                        <div id="nameField" class="input-group hidden">
+                            <input type="text" id="authName" placeholder=" " autocomplete="name">
+                            <label for="authName">Full Name</label>
+                        </div>
+                        <div class="input-group auth-input-block">
+                            <input type="text" id="authContact" placeholder=" " required autocomplete="username">
+                            <label for="authContact">Email or Phone Number</label>
+                        </div>
+                        <div class="input-group auth-input-block">
+                            <input type="password" id="authPassword" placeholder=" " required autocomplete="current-password">
+                            <label for="authPassword">Password</label>
+                            <button type="button" class="eye-btn" onclick="togglePassword()" tabindex="-1">
+                                <svg id="eyeIcon" viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+                            </button>
+                        </div>
+                        
+                        <button type="submit" class="auth-submit-btn" id="authSubmitBtn">Sign In</button>
+                    </form>
+
+                    <p class="terms" id="termsBlock">By continuing, you agree to our Terms of Service and Privacy Policy.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="login.js"></script>
+</body>
+</html>
